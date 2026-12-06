@@ -1,7 +1,7 @@
 {
   "name": "pasiya",
-  "version": "0.5.7",
-  "description": "A community-maintained Baileys v7 fork with QR and pairing-code login support and Android browser metadata option.",
+  "version": "0.5.8",
+  "description": "A Baileys v7 fork with QR and pairing-code login, Android browser metadata, and optional automatic WhatsApp status viewing and reactions.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "type": "module",

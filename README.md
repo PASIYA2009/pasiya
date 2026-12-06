@@ -372,6 +372,49 @@ const sock = makeWASocket({
 > - Status view is only visible to the poster if your **Read receipts** privacy setting is on.
 > - Reacting to many statuses at once may risk your number being banned; keep the random delay.
 
+
+
+### 📱 Pasiya browser identity options
+
+Choose the browser metadata when creating the socket. The same `browser` setting is used for both QR login and pairing-code login.
+
+```javascript
+import { makeWASocket, Browsers } from 'pasiya'
+
+// Android browser metadata (not the official WhatsApp Android app identity)
+const sock = makeWASocket({
+   auth: state,
+   browser: Browsers.android('Chrome')
+})
+
+// Other supported metadata options
+// browser: Browsers.ubuntu('Chrome')
+// browser: Browsers.windows('Chrome')
+// browser: Browsers.macOS('Chrome')
+```
+
+`Browsers.android('Chrome')` sets Android platform/browser metadata. It does not turn Baileys into the official WhatsApp Android application, and WhatsApp may display or classify linked devices differently.
+
+### 👁️ Automatic status view and reactions
+
+Both options are disabled unless enabled in `makeWASocket()`.
+
+```javascript
+const sock = makeWASocket({
+   auth: state,
+   browser: Browsers.android('Chrome'),
+   autoReadStatus: true,
+   autoReactStatus: {
+      emojis: ['❤️', '🔥', '😍', '👏'],
+      minDelayMs: 1500,
+      maxDelayMs: 4500
+   }
+})
+```
+
+Use `autoReactStatus: true` for the built-in default emoji set, or `false` to disable reactions. Use `autoReadStatus: false` to disable automatic status viewing. Reactions may be subject to WhatsApp limits; use responsibly. Status view visibility depends on the account's read-receipts privacy setting.
+
+
 ### 🪪 WhatsApp IDs Explain
 
 `id` is the WhatsApp ID, called `jid` and `lid` too, of the person or group you're sending the message to.
